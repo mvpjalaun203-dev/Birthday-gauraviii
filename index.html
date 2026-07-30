@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Gauravi Jaan🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+overflow:hidden;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fad0c4,#fbc2eb,#a18cd1);
+background-size:400% 400%;
+animation:bg 10s infinite alternate;
+height:100vh;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.container{
+
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+padding:20px;
+width:100%;
+
+}
+
+h1{
+
+font-size:65px;
+color:white;
+text-shadow:0 0 20px gold;
+animation:glow 2s infinite;
+
+}
+
+@keyframes glow{
+
+50%{
+transform:scale(1.05);
+text-shadow:0 0 30px yellow;
+}
+
+}
+
+h2{
+
+margin-top:10px;
+font-size:28px;
+color:white;
+
+}
+
+button{
+
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:18px;
+background:#ff4081;
+color:white;
+cursor:pointer;
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+
+}
+
+.message{
+
+margin-top:25px;
+font-size:24px;
+color:white;
+display:none;
+animation:fade .7s;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Cake */
+
+.cake{
+
+margin:30px auto;
+width:180px;
+height:180px;
+position:relative;
+
+}
+
+.layer1,.layer2,.layer3{
+
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+border-radius:12px;
+
+}
+
+.layer1{
+
+bottom:0;
+width:180px;
+height:55px;
+background:#ffb347;
+
+}
+
+.layer2{
+
+bottom:45px;
+width:150px;
+height:50px;
+background:#ff8fab;
+
+}
+
+.layer3{
+
+bottom:85px;
+width:120px;
+height:45px;
+background:#ffd166;
+
+}
+
+.candle{
+
+position:absolute;
+bottom:125px;
+left:50%;
+transform:translateX(-50%);
+width:12px;
+height:40px;
+background:white;
+
+}
+
+.flame{
+
+position:absolute;
+top:-15px;
+left:50%;
+transform:translateX(-50%);
+width:18px;
+height:18px;
+background:gold;
+border-radius:50%;
+box-shadow:0 0 25px yellow;
+animation:flicker .2s infinite alternate;
+
+}
+
+@keyframes flicker{
+
+from{transform:translateX(-50%) scale(1);}
+to{transform:translateX(-50%) scale(1.2);}
+
+}
+
+/* Balloons */
+
+.balloon{
+
+position:absolute;
+bottom:-150px;
+width:70px;
+height:90px;
+border-radius:50%;
+animation:float linear infinite;
+
+}
+
+.balloon:after{
+
+content:'';
+position:absolute;
+left:50%;
+top:90px;
+width:2px;
+height:100px;
+background:white;
+
+}
+
+.b1{left:10%;background:#ff4d6d;animation-duration:8s;}
+.b2{left:25%;background:#4cc9f0;animation-duration:10s;}
+.b3{left:75%;background:#f72585;animation-duration:9s;}
+.b4{left:90%;background:#f9c74f;animation-duration:11s;}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-130vh);
+
+}
+
+}
+
+.music{
+
+position:fixed;
+top:20px;
+right:20px;
+
+}
+
+@media(max-width:700px){
+
+h1{
+
+font-size:42px;
+
+}
+
+h2{
+
+font-size:20px;
+
+}
+
+button{
+
+font-size:16px;
+
+}
+
+.message{
+
+font-size:18px;
+
+}
+
+.cake{
+
+transform:scale(.8);
+
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday Gauravi Jaan🎉</h1>
+
+<h2>Wishing You Endless Happiness, Love & Success ❤️</h2>
+
+<div class="cake">
+
+<div class="layer1"></div>
+<div class="layer2"></div>
+<div class="layer3"></div>
+
+<div class="candle">
+<div class="flame"></div>
+</div>
+
+</div>
+
+<button onclick="showMessage()">🎁 Open Your Gift</button>
+
+<div class="message" id="msg">
+
+ Love u sooooo muchhhyyyyyyyyyy! ❤️🎉
+
+</div>
+
+</div>
+
+<button class="music" onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1cb5a2b94f.mp3?filename=happy-birthday-112194.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function showMessage(){
+
+document.getElementById("msg").style.display="block";
+
+}
+
+let playing=false;
+
+function toggleMusic(){
+
+let music=document.getElementById("music");
+
+if(!playing){
+
+music.play();
+
+playing=true;
+
+}else{
+
+music.pause();
+
+playing=false;
+
+}
+
+}
+
+// Confetti
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+window.addEventListener("resize",()=>{
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+});
+
+const pieces=[];
+
+for(let i=0;i<250;i++){
+
+pieces.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+3,
+d:Math.random()*250,
+color:`hsl(${Math.random()*360},100%,50%)`,
+tilt:Math.random()*10,
+speed:Math.random()*3+2
+
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+ctx.fillStyle=p.color;
+ctx.fillRect(p.x,p.y,p.r,p.r*2);
+
+});
+
+update();
+
+requestAnimationFrame(draw);
+
+}
+
+function update(){
+
+pieces.forEach(p=>{
+
+p.y+=p.speed;
+p.x+=Math.sin(p.d);
+
+if(p.y>canvas.height){
+
+p.y=-20;
+p.x=Math.random()*canvas.width;
+
+}
+
+});
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
